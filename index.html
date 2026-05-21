@@ -1,0 +1,2907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Charter School - Strategic Dashboard 2025-2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #6c757d;
+        }
+
+        .nav-tab:hover {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .nav-tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .metric-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .status-indicator {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .status-on-track {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-needs-attention {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-developing {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .metric-description {
+            color: #6c757d;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .chart-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .chart-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #495057;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            border: 2px solid #667eea40;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .highlight-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #495057;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .data-table th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .data-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .goal-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .goal-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .placeholder-note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 10px;
+            border-radius: 5px;
+            font-style: italic;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        .metric-metadata {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #e9ecef;
+            font-size: 0.8rem;
+            color: #6c757d;
+        }
+
+        .metadata-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .metadata-label {
+            font-weight: 600;
+            margin-right: 5px;
+            color: #495057;
+        }
+
+        .trend-up { color: #28a745; }
+        .trend-down { color: #dc3545; }
+        .trend-stable { color: #ffc107; }
+
+        /* Editable content styles */
+
+        /* Historical data tooltip styles */
+        .historical-tooltip {
+            position: absolute;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 10000;
+            min-width: 250px;
+            display: none;
+            pointer-events: none;
+        }
+
+        .historical-tooltip.show {
+            display: block;
+        }
+
+        .historical-tooltip-title {
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        .historical-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid #e9ecef;
+            font-size: 0.85rem;
+        }
+
+        .historical-item:last-child {
+            border-bottom: none;
+        }
+
+        .historical-date {
+            color: #6c757d;
+        }
+
+        .historical-value {
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .metric-value[data-history] {
+            cursor: help;
+            position: relative;
+        }
+
+        .metric-value[data-history]::after {
+            content: "📊";
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            font-size: 0.7rem;
+            opacity: 0.5;
+            z-index: 5;
+        }
+
+        .metric-value[data-history]:hover::after {
+            opacity: 1;
+        }
+
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .dashboard-container {
+                border-radius: 10px;
+            }
+
+            .header {
+                padding: 20px 15px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            /* Navigation tabs - horizontal scroll on mobile */
+            .nav-tabs {
+                overflow-x: auto;
+                overflow-y: hidden;
+                -webkit-overflow-scrolling: touch;
+                flex-wrap: nowrap;
+                scrollbar-width: thin;
+            }
+
+            .nav-tab {
+                flex: 0 0 auto;
+                min-width: 140px;
+                padding: 15px 10px;
+                font-size: 0.9rem;
+                white-space: nowrap;
+            }
+
+            .content {
+                padding: 20px 15px;
+            }
+
+            /* Metrics grid - single column on mobile */
+            .metrics-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .metric-card {
+                padding: 20px;
+            }
+
+            .metric-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .metric-title {
+                font-size: 1rem;
+            }
+
+            .metric-value {
+                font-size: 2rem;
+            }
+
+            .metric-description {
+                font-size: 0.9rem;
+            }
+
+            .status-indicator {
+                font-size: 0.7rem;
+                padding: 4px 10px;
+            }
+
+            /* Tables - horizontal scroll */
+            .data-table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                white-space: nowrap;
+            }
+
+            .data-table thead,
+            .data-table tbody,
+            .data-table tr {
+                display: table;
+                width: 100%;
+                table-layout: fixed;
+            }
+
+            .data-table th,
+            .data-table td {
+                font-size: 0.85rem;
+                padding: 10px 8px;
+            }
+
+            /* Chart containers */
+            .chart-container {
+                padding: 20px 15px;
+            }
+
+            .chart-title {
+                font-size: 1.2rem;
+            }
+
+            /* Goal sections */
+            .goal-section h3 {
+                font-size: 1.3rem;
+            }
+
+            .goal-section h4 {
+                font-size: 1.1rem;
+            }
+
+            /* Summary grid */
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Highlight boxes */
+            .highlight-box {
+                padding: 15px;
+            }
+
+            .highlight-title {
+                font-size: 1.1rem;
+            }
+
+            /* Metadata */
+            .metric-metadata {
+                flex-direction: column;
+                gap: 8px;
+                align-items: flex-start;
+            }
+
+            /* Progress bars */
+            .progress-bar {
+                height: 20px;
+            }
+
+            /* Placeholder notes */
+            .placeholder-note {
+                font-size: 0.85rem;
+            }
+
+            /* Historical tooltip adjustments for mobile */
+            .historical-tooltip {
+                max-width: 90vw !important;
+                min-width: 280px !important;
+                font-size: 0.85rem;
+            }
+
+            .historical-tooltip table {
+                font-size: 0.8rem;
+            }
+
+            .historical-tooltip th,
+            .historical-tooltip td {
+                padding: 3px !important;
+            }
+
+            /* Edit help message */
+            #editHelp {
+                font-size: 0.85rem;
+                padding: 12px;
+                max-width: 90%;
+            }
+        }
+
+        /* Small mobile devices */
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .header p {
+                font-size: 0.9rem;
+            }
+
+            .nav-tab {
+                min-width: 120px;
+                font-size: 0.85rem;
+                padding: 12px 8px;
+            }
+
+            .content {
+                padding: 15px 10px;
+            }
+
+            .metric-card {
+                padding: 15px;
+            }
+
+            .metric-value {
+                font-size: 1.8rem;
+            }
+
+            .metric-title {
+                font-size: 0.95rem;
+            }
+
+            .chart-title {
+                font-size: 1.1rem;
+            }
+
+            .data-table th,
+            .data-table td {
+                font-size: 0.8rem;
+                padding: 8px 5px;
+            }
+
+            .goal-section h3 {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Landscape orientation on mobile */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .metrics-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Password Protection Styles */
+        #passwordOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .password-container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .password-container h2 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+
+        .password-container p {
+            color: #6c757d;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .password-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .password-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .password-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .password-submit:active {
+            transform: translateY(0);
+        }
+
+        .password-error {
+            color: #dc3545;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .password-error.show {
+            display: block;
+        }
+
+        #dashboardContent {
+            display: none;
+        }
+
+        #dashboardContent.authenticated {
+            display: block;
+        }
+
+        /* Committee Access Toggle Button */
+        .committee-toggle {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: none;  /* Hidden by default, shown via JavaScript when authenticated */
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            z-index: 9999;  /* Much higher to ensure nothing covers it */
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .committee-toggle.show {
+            display: flex;
+        }
+
+        /* Ensure emoji doesn't block clicks */
+        .committee-toggle #committeeIcon {
+            pointer-events: none;
+        }
+
+        .committee-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
+        }
+
+        .committee-toggle.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: #764ba2;
+        }
+
+        /* Committee Controls Panel */
+        .committee-controls {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 999;
+            min-width: 250px;
+        }
+
+        .committee-controls.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .committee-controls h3 {
+            color: #667eea;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 10px;
+        }
+
+        .committee-control-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .committee-control-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .committee-control-item label {
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: #495057;
+            user-select: none;
+        }
+
+        /* Hidden Metrics */
+        .metric-card[data-pending="true"],
+        .metric-card[data-sensitive="true"],
+        .chart-container[data-pending="true"],
+        .chart-container[data-sensitive="true"] {
+            display: none;
+            opacity: 0;
+        }
+
+        /* Show pending metrics when Show Pending is checked - but NOT if they're also sensitive */
+        .show-pending .metric-card[data-pending="true"]:not([data-sensitive="true"]),
+        .show-pending .chart-container[data-pending="true"]:not([data-sensitive="true"]) {
+            display: block;
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        /* Show sensitive metrics when Show Sensitive is checked - REGARDLESS of pending status */
+        .show-sensitive .metric-card[data-sensitive="true"],
+        .show-sensitive .chart-container[data-sensitive="true"] {
+            display: block;
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile adjustments for committee controls */
+        @media (max-width: 768px) {
+            .committee-toggle {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+                top: 15px;
+                right: 15px;
+            }
+
+            .committee-controls {
+                top: 85px;
+                right: 15px;
+                left: 15px;
+                min-width: auto;
+            }
+        }
+
+        /* ============================================
+           PRINT STYLES - Board Meeting Packet
+           ============================================ */
+
+        /* Print button (screen only) */
+        .print-button {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 24px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 9999;
+            display: none;
+            transition: all 0.3s ease;
+        }
+
+        .print-button.show {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .print-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+        }
+
+        @media print {
+            /* === FORCE COLOR PRINTING === */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+
+            /* === HIDE NON-PRINT ELEMENTS === */
+            #passwordOverlay,
+            .committee-toggle,
+            .committee-controls,
+            .print-button,
+            .placeholder-note {
+                display: none !important;
+            }
+
+            /* === PAGE SETUP === */
+            @page {
+                size: letter;
+                margin: 0.4in 0.4in 0.65in 0.4in;
+
+                @bottom-right {
+                    content: "Page " counter(page) " of " counter(pages);
+                    font-size: 8pt;
+                    color: #999;
+                }
+
+                @bottom-left {
+                    content: "Sample Charter School — Board Meeting Packet";
+                    font-size: 8pt;
+                    color: #999;
+                }
+            }
+
+            body {
+                background: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                font-size: 9.5pt !important;
+                line-height: 1.3 !important;
+            }
+
+            /* === LAYOUT RESETS === */
+            .dashboard-container {
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                max-width: 100% !important;
+            }
+
+            .header {
+                padding: 14px 20px !important;
+                border-radius: 0 !important;
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+            }
+
+            .header h1 {
+                font-size: 1.5rem !important;
+                margin-bottom: 2px !important;
+            }
+
+            .header p {
+                font-size: 0.85rem !important;
+            }
+
+            /* Show nav tabs as visual reference like exemplar */
+            .nav-tabs {
+                display: flex !important;
+                border-bottom: 2px solid #667eea !important;
+                padding: 0 !important;
+                background: white !important;
+            }
+
+            .nav-tab {
+                padding: 8px 12px !important;
+                font-size: 0.8rem !important;
+                color: #495057 !important;
+                border-bottom: none !important;
+                background: transparent !important;
+            }
+
+            .nav-tab.active {
+                color: #667eea !important;
+                border-bottom: 2px solid #667eea !important;
+            }
+
+            .content {
+                padding: 0 10px !important;
+            }
+
+            /* === SHOW ALL TABS FOR PRINTING === */
+            .tab-content {
+                display: block !important;
+                page-break-before: always !important;
+                break-before: always !important;
+            }
+
+            .tab-content:first-child {
+                page-break-before: avoid !important;
+                break-before: avoid !important;
+            }
+
+            /* Tab section titles */
+            .tab-content > .chart-title {
+                font-size: 1.05rem !important;
+                margin-bottom: 8px !important;
+                padding: 4px 0 !important;
+                border-bottom: 2px solid #667eea !important;
+                background: none !important;
+                color: #495057 !important;
+            }
+
+            /* === COMPACT SECTIONS === */
+            .goal-section {
+                margin-bottom: 10px !important;
+                padding: 8px !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .goal-section h3 {
+                font-size: 1rem !important;
+                margin-bottom: 6px !important;
+            }
+
+            .goal-section h4 {
+                font-size: 0.85rem !important;
+                margin: 6px 0 4px 0 !important;
+            }
+
+            /* === ORPHAN PREVENTION === */
+            h2, h3, h4,
+            .chart-title,
+            .goal-section > h3,
+            .goal-section > h4 {
+                page-break-after: avoid !important;
+                break-after: avoid !important;
+                orphans: 3;
+                widows: 3;
+            }
+
+            .goal-section > h3 + .metrics-grid,
+            .goal-section > h3 + div,
+            .goal-section > h4 + div {
+                page-break-before: avoid !important;
+                break-before: avoid !important;
+            }
+
+            /* === COMPACT METRIC CARDS === */
+            .metric-card {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+                border-radius: 8px !important;
+                padding: 10px 12px !important;
+            }
+
+            .metric-header {
+                margin-bottom: 2px !important;
+            }
+
+            .metric-title {
+                font-size: 0.85rem !important;
+            }
+
+            .metric-value {
+                font-size: 1.5rem !important;
+                margin: 2px 0 !important;
+            }
+
+            .metric-description {
+                font-size: 0.72rem !important;
+                line-height: 1.3 !important;
+            }
+
+            .metric-metadata {
+                margin-top: 5px !important;
+                padding-top: 5px !important;
+                font-size: 0.68rem !important;
+            }
+
+            .metadata-item {
+                margin-bottom: 1px !important;
+            }
+
+            .status-indicator {
+                font-size: 0.6rem !important;
+                padding: 2px 8px !important;
+            }
+
+            /* === CHART CONTAINERS === */
+            .chart-container {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+                border-radius: 8px !important;
+                padding: 10px 12px !important;
+                margin-bottom: 10px !important;
+            }
+
+            .chart-title {
+                font-size: 0.95rem !important;
+                margin-bottom: 6px !important;
+            }
+
+            /* === TABLE PRINT FIXES === */
+            .data-table {
+                display: table !important;
+                white-space: normal !important;
+                overflow: visible !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .data-table thead {
+                display: table-header-group !important;
+            }
+
+            .data-table tbody {
+                display: table-row-group !important;
+            }
+
+            .data-table tr {
+                display: table-row !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+
+            .data-table th,
+            .data-table td {
+                white-space: normal !important;
+                word-wrap: break-word !important;
+                overflow-wrap: break-word !important;
+                padding: 4px 6px !important;
+                font-size: 0.75rem !important;
+            }
+
+            .data-table th {
+                background: #667eea !important;
+                color: white !important;
+            }
+
+            /* === GRID LAYOUT FOR PRINT === */
+            .metrics-grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+            }
+
+            /* Preserve 3-col and 2-col inline grids */
+            div[style*="grid-template-columns: repeat(3"] {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 8px !important;
+            }
+
+            div[style*="grid-template-columns: repeat(2"] {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 8px !important;
+                margin-bottom: 10px !important;
+            }
+
+            /* === PROGRESS BARS - FORCE COLOR === */
+            .progress-bar {
+                background: #e9ecef !important;
+                border: 1px solid #ddd !important;
+                height: 12px !important;
+                margin: 3px 0 !important;
+            }
+
+            .progress-fill {
+                background: linear-gradient(90deg, #667eea, #764ba2) !important;
+                border-radius: 10px !important;
+            }
+
+            /* === STATUS INDICATORS === */
+            .status-on-track {
+                background: #d4edda !important;
+                color: #155724 !important;
+                border: 1px solid #c3e6cb !important;
+            }
+
+            .status-needs-attention {
+                background: #f8d7da !important;
+                color: #721c24 !important;
+                border: 1px solid #f5c6cb !important;
+            }
+
+            .status-developing {
+                background: #d1ecf1 !important;
+                color: #0c5460 !important;
+                border: 1px solid #bee5eb !important;
+            }
+
+            .status-pending {
+                background: #fff3cd !important;
+                color: #856404 !important;
+                border: 1px solid #ffeaa7 !important;
+            }
+
+            /* === TREND COLORS === */
+            .trend-up { color: #28a745 !important; }
+            .trend-down { color: #dc3545 !important; }
+            .trend-stable { color: #ffc107 !important; }
+
+            /* === HIGHLIGHT BOXES === */
+            .highlight-box {
+                background: #f0f0fa !important;
+                border: 2px solid #667eea !important;
+                padding: 8px !important;
+                margin: 6px 0 !important;
+            }
+
+            /* === PENDING/SENSITIVE ITEMS - SHOW ALL IN PRINT === */
+            .metric-card[data-pending="true"],
+            .chart-container[data-pending="true"],
+            .metric-card[data-sensitive="true"],
+            .chart-container[data-sensitive="true"] {
+                display: block !important;
+                opacity: 1 !important;
+            }
+
+            /* === MISC CLEANUP === */
+            .metric-value[data-history]::after {
+                display: none !important;
+            }
+
+            a {
+                text-decoration: none !important;
+                color: inherit !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Password Protection Overlay -->
+    <div id="passwordOverlay">
+        <div class="password-container">
+            <h2>🔒 Secure Access</h2>
+            <p>Please enter the password to view the dashboard</p>
+            <input 
+                type="password" 
+                id="passwordInput" 
+                class="password-input" 
+                placeholder="Enter password"
+                autofocus
+            >
+            <button onclick="checkPassword()" class="password-submit">Access Dashboard</button>
+            <div id="passwordError" class="password-error">Incorrect password. Please try again.</div>
+        </div>
+    </div>
+
+    <!-- Print Button (shown when authenticated) -->
+    <button class="print-button" id="printButton" onclick="printDashboard()" title="Print Dashboard for Board Packet">
+        🖨️ Print View
+    </button>
+
+    <!-- Committee Access Toggle (outside dashboardContent so nothing covers it) -->
+    <div class="committee-toggle" id="committeeToggle" onclick="showCommitteePrompt()" title="Committee Access">
+        <span id="committeeIcon">🔓</span>
+    </div>
+
+    <!-- Committee Controls Panel -->
+    <div class="committee-controls" id="committeeControls">
+        <h3>🔒 Committee View</h3>
+        <div class="committee-control-item">
+            <input type="checkbox" id="showPendingCheckbox" onchange="togglePendingMetrics()">
+            <label for="showPendingCheckbox">Show Data Pending Metrics</label>
+        </div>
+        <div class="committee-control-item">
+            <input type="checkbox" id="showSensitiveCheckbox" onchange="toggleSensitiveMetrics()">
+            <label for="showSensitiveCheckbox">Show Sensitive Metrics</label>
+        </div>
+    </div>
+
+    <!-- Dashboard Content (hidden until authenticated) -->
+    <div id="dashboardContent">
+    <div class="dashboard-container">
+        <div class="header">
+            <h1>Sample Charter School</h1>
+            <p class="editable" data-type="text">Strategic Performance Dashboard - 2025-2026</p>
+        </div>
+
+        <div class="nav-tabs">
+            <div class="nav-tab active" onclick="showTab('academic')">Academic Performance</div>
+            <div class="nav-tab" onclick="showTab('financial')">Financial Stability</div>
+            <div class="nav-tab" onclick="showTab('leadership')">Leadership Development</div>
+            <div class="nav-tab" onclick="showTab('composition')">Student Composition</div>
+        </div>
+
+        <div class="content">
+            <!-- Goal 1: Academic Performance Tab -->
+            <div id="academic" class="tab-content active">
+                <h2 class="chart-title">Goal 1: Improve Academic Performance Outcomes</h2>
+                
+                <div class="goal-section">
+                    <h3>Teacher Performance</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card" data-pending="true" data-sensitive="true">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">Professional Development Completion</div>
+                                <div class="status-indicator status-pending">DATA PENDING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;" data-history='[{"date":"NA","value":"NA"},{"date":"NA","value":"NA"},{"date":"NA","value":"NA"},{"date":"NA","value":"NA"},{"date":"NA","value":"NA"}]'>TBD</div>
+                            <div class="metric-description">
+                                Teachers completing targeted PD plans
+                                <br>• Focus areas: differentiated instruction, assessment
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">TBD</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Monthly</span>
+                                </div>
+                            </div>
+                            <div class="placeholder-note">Tracking system for individual PD plans in development</div>
+                        </div>
+
+                        <div class="metric-card" data-pending="true" data-sensitive="true">
+                            <div class="metric-header">
+                                <div class="metric-title">Teacher Effectiveness Ratings</div>
+                                <div class="status-indicator status-pending">DATA PENDING</div>
+                            </div>
+                            <div class="metric-value" style="color: #495057;">TBD</div>
+                            <div class="metric-description">
+                                Average teacher effectiveness score (Target: 3.5/4.0)
+                                <br>• Based on classroom observations
+                                <br>• Student growth measures
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">TBD</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Quarterly</span>
+                                </div>
+                            </div>
+                            <div class="placeholder-note">Implementation of standardized evaluation rubric needed</div>
+                        </div>
+
+                        <div class="metric-card" data-pending="true" data-sensitive="true">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">PD Sessions Conducted</div>
+                                <div class="status-indicator status-pending">DATA PENDING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">TBD</div>
+                            <div class="metric-description">
+                                Total PD sessions this year
+                                <br>• Focus areas: instruction, assessment, technology
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">TBD</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Monthly</span>
+                                </div>
+                            </div>
+                            <div class="placeholder-note">Tracking and sourcing methods for this data are still being determined</div>
+                        </div>
+
+                        <div class="metric-card" data-pending="true" data-sensitive="true">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">PD Attendance Rate</div>
+                                <div class="status-indicator status-pending">DATA PENDING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">TBD</div>
+                            <div class="metric-description">
+                                Average attendance at PD sessions
+                                <br>• High engagement across sessions
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">TBD</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Monthly</span>
+                                </div>
+                            </div>
+                            <div class="placeholder-note">Tracking and sourcing methods for this data are still being determined</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="goal-section">
+                    <h3>Student Performance</h3>
+                    
+                    <!-- NWEA Assessments Row -->
+                    <h4 style="color: #667eea; font-size: 1rem; margin: 20px 0 15px 0;">NWEA Assessments</h4>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; margin-bottom: 30px;">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">NWEA Fall-to-Winter Math Growth</div>
+                                <div class="status-indicator status-developing">IMPROVING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">48%</div>
+                            <div class="metric-description">
+                                Students showing growth from Fall to Winter
+                                <br>• Current (2025-2026): <span class="editable" data-type="number">48%</span> | Prior (2024-2025): <span class="editable" data-type="number">35%</span>
+                                <br>• Trend: <span class="trend-up">▲ +13% improvement</span>
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Jan 15, 2026</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Quarterly (Fall, Winter, Spring)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">NWEA Fall-to-Winter Reading Growth</div>
+                                <div class="status-indicator status-developing">IMPROVING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">52%</div>
+                            <div class="metric-description">
+                                Students showing growth from Fall to Winter
+                                <br>• Current (2025-2026): <span class="editable" data-type="number">52%</span> | Prior (2024-2025): <span class="editable" data-type="number">38%</span>
+                                <br>• Trend: <span class="trend-up">▲ +14% improvement</span>
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Jan 15, 2026</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Quarterly (Fall, Winter, Spring)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- i-Ready Assessments Row -->
+                    <h4 style="color: #667eea; font-size: 1rem; margin: 20px 0 15px 0;">i-Ready Assessments</h4>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; margin-bottom: 30px;">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">i-Ready Math</div>
+                                <div class="status-indicator status-developing">IMPROVING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">30%</div>
+                            <div class="metric-description">
+                                % students early on/above grade level (Winter)
+                                <br>• Current (Winter 2026): <span class="editable" data-type="number">30%</span> | Prior (Fall 2025): <span class="editable" data-type="number">16%</span>
+                                <br>• Trend: <span class="trend-up">▲ +14% improvement</span>
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Jan 31, 2026</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Quarterly (Fall, Winter, Spring)</span>
+                                </div>
+                            </div>
+                            <div class="placeholder-note">First year of i-Ready implementation - establishing baseline</div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">i-Ready Reading</div>
+                                <div class="status-indicator status-developing">IMPROVING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">32%</div>
+                            <div class="metric-description">
+                                % students early on/above grade level (Winter)
+                                <br>• Current (Winter 2026): <span class="editable" data-type="number">32%</span> | Prior (Fall 2025): <span class="editable" data-type="number">22%</span>
+                                <br>• Trend: <span class="trend-up">▲ +10% improvement</span>
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Jan 31, 2026</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Quarterly (Fall, Winter, Spring)</span>
+                                </div>
+                            </div>
+                            <div class="placeholder-note">First year of i-Ready implementation - establishing baseline</div>
+                        </div>
+                    </div>
+
+                    <!-- NYS Proficiency Row -->
+                    <h4 style="color: #667eea; font-size: 1rem; margin: 20px 0 15px 0;">NYS Proficiency</h4>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 30px;">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">NYS Math Proficiency</div>
+                                <div class="status-indicator status-needs-attention">DECLINING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;" data-history='[{"year":"2025","school":"48.3%","cityAvg":"60.1%","districtAvg":"62.6%"},{"year":"2024","school":"53.5%","cityAvg":"56.6%","districtAvg":"57.5%"},{"year":"2023","school":"53.0%","cityAvg":"53.2%","districtAvg":"56.0%"}]'>48%</div>
+                            <div class="metric-description">
+                                Students meeting proficiency standards (Target: <span class="editable" data-type="number">60%</span>)
+                                <br>• Current (2024-25): <span class="editable" data-type="number">48%</span> | Prior (2023-24): <span class="editable" data-type="number">54%</span>
+                                <br>• Trend: <span class="trend-down">▼ -6% decline</span>
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Aug 15, 2025</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Annually (Post State Assessment)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">NYS Reading Proficiency</div>
+                                <div class="status-indicator status-developing">IMPROVING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;" data-history='[{"year":"2025","school":"56.5%","cityAvg":"59.0%","districtAvg":"61.0%"},{"year":"2024","school":"49.6%","cityAvg":"51.0%","districtAvg":"55.0%"},{"year":"2023","school":"57.7%","cityAvg":"53.0%","districtAvg":"59.0%"}]'>57%</div>
+                            <div class="metric-description">
+                                Students meeting proficiency standards (Target: <span class="editable" data-type="number">60%</span>)
+                                <br>• Current (2024-25): <span class="editable" data-type="number">57%</span> | Prior (2023-24): <span class="editable" data-type="number">50%</span>
+                                <br>• Trend: <span class="trend-up">▲ +7% improvement</span>
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Aug 15, 2025</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Annually (Post State Assessment)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">5th Grade Science Proficiency</div>
+                                <div class="status-indicator status-developing">IMPROVING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;" data-history='[{"year":"2025","school":"26.3%","cityAvg":"45.0%","districtAvg":"49.0%"},{"year":"2024","school":"25.0%","cityAvg":"34.0%","districtAvg":"39.0%"}]'>26.3%</div>
+                            <div class="metric-description">
+                                Students meeting proficiency standards
+                                <br>• Current (2024-25): <span class="editable" data-type="number">26.3%</span> | Prior (2023-24): <span class="editable" data-type="number">25%</span>
+                                <br>• Trend: <span class="trend-up">▲ +1.3% improvement</span>
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Aug 15, 2025</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Annually (Post State Assessment)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- NYS Regents Row -->
+                    <h4 style="color: #667eea; font-size: 1rem; margin: 20px 0 15px 0;">NYS Regents</h4>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; margin-bottom: 30px;">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">Algebra I Proficiency</div>
+                                <div class="status-indicator status-developing">IMPROVING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;" data-history='[{"year":"2025","school":"62.1%","cityAvg":"70.0%","districtAvg":"75.0%"},{"year":"2024","school":"55.2%","cityAvg":"71.0%","districtAvg":"86.0%"}]'>62.1%</div>
+                            <div class="metric-description">
+                                Students meeting proficiency standards
+                                <br>• Current (2024-25): <span class="editable" data-type="number">62.1%</span> | Prior (2023-24): <span class="editable" data-type="number">55.2%</span>
+                                <br>• Trend: <span class="trend-up">▲ +6.9% improvement</span>
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Aug 15, 2025</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Annually (Post State Assessment)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">Life Science Biology Proficiency (8th Grade)</div>
+                                <div class="status-indicator status-needs-attention">DECLINING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;" data-history='[{"year":"2025","school":"58.5%","cityAvg":"59.0%","districtAvg":"66.0%"},{"year":"2024","school":"68.2%","cityAvg":"66.0%","districtAvg":"78.0%"}]'>58.5%</div>
+                            <div class="metric-description">
+                                Students meeting proficiency standards
+                                <br>• Current (2024-25): <span class="editable" data-type="number">58.5%</span> | Prior (2023-24): <span class="editable" data-type="number">68.2%</span>
+                                <br>• Trend: <span class="trend-down">▼ -9.7% decline</span>
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Aug 15, 2025</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Annually (Post State Assessment)</span>
+                                </div>
+                            </div>
+                            <div class="placeholder-note">Note: 2023-24 exam was Living Environment; 2024-25 exam is Life Science Biology</div>
+                        </div>
+                    </div>
+
+                    <!-- Other Metrics -->
+                    <div class="metrics-grid">
+                        <div class="metric-card" data-pending="true">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">Personalized Learning Implementation</div>
+                                <div class="status-indicator status-pending">DATA PENDING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="text" style="color: #495057;">N/A</div>
+                            <div class="metric-description">
+                                Classrooms using personalized strategies (Target: <span class="editable" data-type="number">80%</span>)
+                                <br>• Data collection methodology in development
+                                <br>• Technology integration focus
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">TBD</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Quarterly</span>
+                                </div>
+                            </div>
+                            <div class="placeholder-note">Currently establishing baseline data collection processes</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Goal 2: Financial Stability Tab -->
+            <div id="financial" class="tab-content">
+                <h2 class="chart-title">Goal 2: Ensure Financial Stability</h2>
+                
+                <div class="goal-section">
+                    <h3>Budgeting & Operations</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">Budget Variance</div>
+                                <div class="status-indicator status-on-track">ON TRACK</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #28a745;">+$1,031,507</div>
+                            <div class="metric-description">
+                                Year-to-date net operating surplus variance (favorable)
+                                <br>• YTD Revenue: $12,515,010 vs Budget $12,412,640 (<span class="trend-up">+$102,370</span>)
+                                <br>• YTD Expenses: $11,151,469 vs Budget $12,080,607 (<span class="trend-up">-$929,138 favorable</span>)
+                                <br>• Net Operating Surplus: $1,363,541 vs Budget $332,033
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Mar 31, 2026</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Monthly</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card" data-pending="true">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">Operational Cost Reduction</div>
+                                <div class="status-indicator status-pending">DATA PENDING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">TBD</div>
+                            <div class="metric-description">
+                                YoY operational cost reduction
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">TBD</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Quarterly</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="goal-section">
+                    <h3>Enrollment Management</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">Current Enrollment</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;" data-history='[{"date":"2025-2026","value":"649"},{"date":"2024-2025","value":"708"},{"date":"2023-2024","value":"729"},{"date":"2022-2023","value":"744"}]'>649</div>
+                            <div class="metric-description">
+                                Total enrolled students (2025-2026)
+                                <br>• Current (2025-2026): <span class="editable" data-type="number">649</span> | Prior (2024-2025): <span class="editable" data-type="number">708</span>
+                                <br>• Trend: <span class="trend-down">▼ -59 students (-8.3%)</span>
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Apr 22, 2026</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Annually</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">Student Retention Rate</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;" data-history='[{"date":"2025-2026","value":"81%"},{"date":"2024-2025","value":"83%"},{"date":"2023-2024","value":"83%"}]'>81%</div>
+                            <div class="metric-description">
+                                Year-over-year retention
+                                <br>• Prior year (2024-2025): 83%
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Jan 21, 2026</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Annually</span>
+                                </div>
+                            </div>
+                            <div class="placeholder-note">Retention is calculated based on the number of students from the prior year that enroll in the current year</div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-title">Financial Health Indicators</div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Metric</th>
+                                <th>Current</th>
+                                <th>Target</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr title="Calculation: Cash in Bank / (Annual Projected Expenses / 365). Measures how many days the school can operate using available cash reserves without additional revenue.">
+                                <td class="editable" data-type="text" style="cursor: help;">Days Cash on Hand 💡</td>
+                                <td class="editable" data-type="text">~123 days (4.1 months)</td>
+                                <td class="editable" data-type="text">>90 days</td>
+                                <td><span class="trend-up">● On Track</span></td>
+                            </tr>
+                            <tr title="Calculation: Total YTD Revenue / Total Enrolled Students. Represents the average revenue generated per student on a year-to-date basis.">
+                                <td class="editable" data-type="text" style="cursor: help;">Per-Pupil Revenue (YTD) 💡</td>
+                                <td class="editable" data-type="text">$26,016</td>
+                                <td class="editable" data-type="text">$13,500</td>
+                                <td><span class="trend-up">● On Track</span></td>
+                            </tr>
+                            <tr title="Calculation: Dissolution, Savings &amp; MM Accounts / Annual Budgeted Expenses. Measures the percentage of the annual expense budget held in reserve accounts (Morgan Stanley).">
+                                <td class="editable" data-type="text" style="cursor: help;">Reserves (% of Annual Budget) 💡</td>
+                                <td class="editable" data-type="text">14.9% ($2,548,023)</td>
+                                <td class="editable" data-type="text">15-20%</td>
+                                <td><span class="trend-stable">● Near Target</span></td>
+                            </tr>
+                            <tr title="Calculation: Total YTD Revenue - Total YTD Expenses. A positive number indicates the school is operating within budget; a negative number signals a deficit.">
+                                <td class="editable" data-type="text" style="cursor: help;">Operational Surplus / Deficit 💡</td>
+                                <td class="editable" data-type="text">$1,363,541 YTD Surplus</td>
+                                <td class="editable" data-type="text">Surplus</td>
+                                <td><span class="trend-up">● On Track</span></td>
+                            </tr>
+                            <tr title="Calculation: Total Current Assets / Total Current Liabilities. Measures short-term liquidity. Low Risk: > 3.0 | Medium Risk: 1.4 - 2.9 | High Risk: < 1.4">
+                                <td class="editable" data-type="text" style="cursor: help;">Working Capital (Current) Ratio 💡</td>
+                                <td class="editable" data-type="text">2.24</td>
+                                <td class="editable" data-type="text">>1.4 (Medium Risk)</td>
+                                <td><span class="trend-up">● On Track</span></td>
+                            </tr>
+                            <tr title="Calculation: Total Liabilities / Total Assets. Measures overall leverage. Low Risk: < 0.5 | Medium Risk: < 1.0 | High Risk: > 1.0">
+                                <td class="editable" data-type="text" style="cursor: help;">Debt Ratio 💡</td>
+                                <td class="editable" data-type="text">0.98</td>
+                                <td class="editable" data-type="text"><1.0 (Medium Risk)</td>
+                                <td><span class="trend-stable">● Medium Risk</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Goal 3: Leadership Development Tab -->
+            <div id="leadership" class="tab-content">
+                <h2 class="chart-title">Goal 3: Develop Leadership at the School</h2>
+                
+                <div class="goal-section">
+                    <h3>Board Engagement</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">Board Meeting Attendance</div>
+                                <div class="status-indicator status-on-track">ON TRACK</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #28a745;" data-history='[{"date":"Aug 2025","value":"75% (6/8)"},{"date":"Sep 2025","value":"100% (8/8)"},{"date":"Oct 2025","value":"100% (8/8)"},{"date":"Nov 2025","value":"75% (6/8)"}]'>87.5%</div>
+                            <div class="metric-description">
+                                Average board member attendance (Target: >85%)
+                                <br>• 4 meetings held (Aug-Nov 2025)
+                                <br>• Sep &amp; Oct at 100% (8/8); Aug &amp; Nov at 75% (6/8)
+                                <br>• 5 of 8 members at 100% attendance
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Dec 3, 2025</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Monthly</span>
+                                </div>
+                            </div>
+                            <div class="placeholder-note">Based on published board meeting minutes (Aug-Nov 2025). Minutes for 2026 meetings have not yet been published on the website.</div>
+                        </div>
+
+                        <div class="metric-card" data-pending="true">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">Committee Participation Rate</div>
+                                <div class="status-indicator status-pending">DATA PENDING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">TBD</div>
+                            <div class="metric-description">
+                                Average board member committee involvement
+                                <br>• Academic, Finance, Governance committees
+                                <br>• Target: All members on at least 1 committee
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">TBD</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Quarterly</span>
+                                </div>
+                            </div>
+                            <div class="placeholder-note">Committee participation tracking system in development</div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">Board Member School Event Attendance</div>
+                                <div class="status-indicator status-developing">TRACKING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">2 events / 3 attendees</div>
+                            <div class="metric-description">
+                                Non-board meeting events attended by board members
+                                <br>• Visit to Middle School: 2 board member attendees
+                                <br>• Brought elected official to ES: 1 board member attendee
+                                <br>• Target: <span class="editable" data-type="number">2+</span> events per member annually
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Feb 23, 2026</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Quarterly</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="goal-section">
+                    <h3>Building Leadership Capacity</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card" data-pending="true">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">Leaders in Development Programs</div>
+                                <div class="status-indicator status-pending">DATA PENDING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">TBD</div>
+                            <div class="metric-description">
+                                Staff participating in leadership programs (Target: <span class="editable" data-type="number">18</span>)
+                                <br>• <span class="editable" data-type="number">8</span> in formal certification programs
+                                <br>• <span class="editable" data-type="number">4</span> in mentorship programs
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Nov 20, 2024</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Quarterly</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card" data-pending="true">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">Leadership Certification Rate</div>
+                                <div class="status-indicator status-pending">DATA PENDING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">TBD</div>
+                            <div class="metric-description">
+                                Current leaders with certifications (Target: <span class="editable" data-type="number">75%</span>)
+                                <br>• <span class="editable" data-type="number">4</span> of <span class="editable" data-type="number">12</span> leaders certified
+                                <br>• <span class="editable" data-type="number">6</span> additional certifications in progress
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Oct 15, 2024</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Quarterly</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card" data-pending="true">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">Teacher-Led PD Sessions</div>
+                                <div class="status-indicator status-pending">DATA PENDING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">TBD</div>
+                            <div class="metric-description">
+                                PD sessions led by teachers this year (Target: <span class="editable" data-type="number">15</span>)
+                                <br>• Building internal expertise and capacity
+                                <br>• Teacher leadership development
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Dec 10, 2024</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Monthly</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card" data-pending="true" data-sensitive="true">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">Staff Joyfulness (SUNY Report)</div>
+                                <div class="status-indicator status-pending">DATA PENDING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">TBD</div>
+                            <div class="metric-description">
+                                Staff satisfaction from SUNY accountability report
+                                <br>• Workplace environment and culture
+                                <br>• Previous year: <span class="editable" data-type="number">74%</span> reported joyful
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">TBD</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Annually (Per SUNY Report)</span>
+                                </div>
+                            </div>
+                            <div class="placeholder-note">Annual SUNY report data pending</div>
+                        </div>
+
+                        <div class="metric-card" data-pending="true" data-sensitive="true">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">Leadership Pipeline Development Survey</div>
+                                <div class="status-indicator status-pending">DATA PENDING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">TBD</div>
+                            <div class="metric-description">
+                                Non-leader staff interested in leadership roles
+                                <br>• Career pathway interest and readiness
+                                <br>• Identifies future leadership candidates
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">TBD</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Annually</span>
+                                </div>
+                            </div>
+                            <div class="placeholder-note">Leadership interest survey in development</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="goal-section">
+                    <h3>Senior Leadership Team Empowerment</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card" data-pending="true">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">Professional Development Budget</div>
+                                <div class="status-indicator status-pending">DATA PENDING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">TBD</div>
+                            <div class="metric-description">
+                                Annual PD budget allocation
+                                <br>• <strong>Staff PD:</strong> Target $<span class="editable" data-type="number">50</span>K — Conferences, workshops, certifications, school-wide professional development
+                                <br>• <strong>Leadership PD:</strong> Target $<span class="editable" data-type="number">25</span>K — Executive coaching, certifications
+                                <br>• Combined Target: $75K
+                            </div>
+                        </div>
+
+                        <div class="metric-card" data-pending="true" data-sensitive="true">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">PD Effectiveness Survey Results</div>
+                                <div class="status-indicator status-pending">DATA PENDING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">TBD</div>
+                            <div class="metric-description">
+                                Staff ratings of PD quality and applicability
+                                <br>• Survey-based effectiveness measure
+                                <br>• Impact on teaching practice
+                            </div>
+                            <div class="placeholder-note">PD effectiveness survey framework in development</div>
+                        </div>
+
+                        <div class="metric-card" data-pending="true" data-sensitive="true">
+                            <div class="metric-header">
+                                <div class="metric-title editable" data-type="text">Leadership Satisfaction</div>
+                                <div class="status-indicator status-pending">DATA PENDING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">TBD</div>
+                            <div class="metric-description">
+                                Senior team satisfaction with autonomy/support
+                                <br>• Role clarity and empowerment
+                                <br>• Growth opportunity access
+                            </div>
+                            <div class="placeholder-note">Leadership team survey scheduled for Q2</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; padding: 20px; background: #fff3cd; border: 1px solid #ffeaa7; border-radius: 10px; color: #856404;">
+                    <strong>Note:</strong> Several metrics in the Leadership Development section are marked as "TBD" as methods for sourcing and tracking this data are still being determined.
+                </div>
+            </div>
+
+            <!-- Student Composition Tab -->
+            <div id="composition" class="tab-content">
+                <h2 class="chart-title">Student Body Composition - 2025-2026</h2>
+                
+                <div class="goal-section">
+                    <h3>Enrollment by Grade Level</h3>
+                    <div class="chart-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Grade</th>
+                                    <th>Current Enrollment</th>
+                                    <th>Capacity (Target)</th>
+                                    <th>% of Capacity</th>
+                                    <th>% of Total Students</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Kindergarten</td>
+                                    <td class="editable" data-type="number">47</td>
+                                    <td class="editable" data-type="number">60</td>
+                                    <td class="editable" data-type="number">78.3%</td>
+                                    <td class="editable" data-type="number">7.2%</td>
+                                </tr>
+                                <tr>
+                                    <td>Grade 1</td>
+                                    <td class="editable" data-type="number">70</td>
+                                    <td class="editable" data-type="number">90</td>
+                                    <td class="editable" data-type="number">77.8%</td>
+                                    <td class="editable" data-type="number">10.8%</td>
+                                </tr>
+                                <tr>
+                                    <td>Grade 2</td>
+                                    <td class="editable" data-type="number">80</td>
+                                    <td class="editable" data-type="number">90</td>
+                                    <td class="editable" data-type="number">88.9%</td>
+                                    <td class="editable" data-type="number">12.3%</td>
+                                </tr>
+                                <tr>
+                                    <td>Grade 3</td>
+                                    <td class="editable" data-type="number">75</td>
+                                    <td class="editable" data-type="number">90</td>
+                                    <td class="editable" data-type="number">83.3%</td>
+                                    <td class="editable" data-type="number">11.6%</td>
+                                </tr>
+                                <tr>
+                                    <td>Grade 4</td>
+                                    <td class="editable" data-type="number">90</td>
+                                    <td class="editable" data-type="number">90</td>
+                                    <td class="editable" data-type="number">100.0%</td>
+                                    <td class="editable" data-type="number">13.9%</td>
+                                </tr>
+                                <tr>
+                                    <td>Grade 5</td>
+                                    <td class="editable" data-type="number">67</td>
+                                    <td class="editable" data-type="number">90</td>
+                                    <td class="editable" data-type="number">74.4%</td>
+                                    <td class="editable" data-type="number">10.3%</td>
+                                </tr>
+                                <tr>
+                                    <td>Grade 6</td>
+                                    <td class="editable" data-type="number">68</td>
+                                    <td class="editable" data-type="number">128</td>
+                                    <td class="editable" data-type="number">53.1%</td>
+                                    <td class="editable" data-type="number">10.5%</td>
+                                </tr>
+                                <tr>
+                                    <td>Grade 7</td>
+                                    <td class="editable" data-type="number">76</td>
+                                    <td class="editable" data-type="number">96</td>
+                                    <td class="editable" data-type="number">79.2%</td>
+                                    <td class="editable" data-type="number">11.7%</td>
+                                </tr>
+                                <tr>
+                                    <td>Grade 8</td>
+                                    <td class="editable" data-type="number">76</td>
+                                    <td class="editable" data-type="number">96</td>
+                                    <td class="editable" data-type="number">79.2%</td>
+                                    <td class="editable" data-type="number">11.7%</td>
+                                </tr>
+                                <tr style="background: #f8f9fa; font-weight: bold;">
+                                    <td><strong>TOTAL</strong></td>
+                                    <td class="editable" data-type="number">649</td>
+                                    <td class="editable" data-type="number">830</td>
+                                    <td class="editable" data-type="number">78.2%</td>
+                                    <td>100%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="metric-metadata" style="margin-top: 15px;">
+                            <div class="metadata-item">
+                                <span class="metadata-label">As of:</span>
+                                <span class="editable" data-type="date">Apr 22, 2026</span>
+                            </div>
+                            <div class="metadata-item">
+                                <span class="metadata-label">Updates:</span>
+                                <span class="editable" data-type="text">Annually</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="goal-section">
+                    <h3>Demographics & Diversity</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title">Race/Ethnicity Breakdown</div>
+                            </div>
+                            <div style="margin-top: 15px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span>Hispanic/Latino</span>
+                                    <strong class="editable" data-type="number">410 (64%)</strong>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 64%;"></div>
+                                </div>
+                                
+                                <div style="display: flex; justify-content: space-between; margin: 15px 0 8px 0;">
+                                    <span>Asian</span>
+                                    <strong class="editable" data-type="number">117 (18%)</strong>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 18%;"></div>
+                                </div>
+                                
+                                <div style="display: flex; justify-content: space-between; margin: 15px 0 8px 0;">
+                                    <span>White</span>
+                                    <strong class="editable" data-type="number">61 (9%)</strong>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 9%;"></div>
+                                </div>
+                                
+                                <div style="display: flex; justify-content: space-between; margin: 15px 0 8px 0;">
+                                    <span>Black/African American</span>
+                                    <strong class="editable" data-type="number">42 (7%)</strong>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 7%;"></div>
+                                </div>
+                                
+                                <div style="display: flex; justify-content: space-between; margin: 15px 0 8px 0;">
+                                    <span>Two or More Races</span>
+                                    <strong class="editable" data-type="number">7 (1%)</strong>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 1%;"></div>
+                                </div>
+                                
+                                <div style="display: flex; justify-content: space-between; margin: 15px 0 8px 0;">
+                                    <span>American Indian/Alaska Native</span>
+                                    <strong class="editable" data-type="number">8 (1%)</strong>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 1%;"></div>
+                                </div>
+                            </div>
+                            <div class="metric-metadata" style="margin-top: 15px;">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Jan 21, 2026</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Annually</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title">Gender Distribution</div>
+                            </div>
+                            <div style="margin-top: 15px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span>Male</span>
+                                    <strong class="editable" data-type="number">331 (51%)</strong>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 51%;"></div>
+                                </div>
+                                
+                                <div style="display: flex; justify-content: space-between; margin: 15px 0 8px 0;">
+                                    <span>Female</span>
+                                    <strong class="editable" data-type="number">313 (49%)</strong>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 49%;"></div>
+                                </div>
+                                
+                                <div style="display: flex; justify-content: space-between; margin: 15px 0 8px 0;">
+                                    <span>Non-binary/Other</span>
+                                    <strong class="editable" data-type="number">1 (&lt;1%)</strong>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 1%;"></div>
+                                </div>
+                            </div>
+                            <div class="metric-metadata" style="margin-top: 15px;">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Jan 21, 2026</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Annually</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="goal-section">
+                    <h3>English Language Learners</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title">English Language Learners (ELL)</div>
+                                <div class="status-indicator status-developing">MONITORING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">133</div>
+                            <div class="metric-description">
+                                Students receiving ELL services (<span class="editable" data-type="number">20.6%</span> of total)
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Jan 21, 2026</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Annually</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title">Former English Language Learners</div>
+                                <div class="status-indicator status-developing">MONITORING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">44</div>
+                            <div class="metric-description">
+                                Students previously receiving ELL services (<span class="editable" data-type="number">6.8%</span> of total)
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Jan 21, 2026</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Annually</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="goal-section">
+                    <h3>Students with Disabilities</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title">Students with Disabilities</div>
+                                <div class="status-indicator status-developing">MONITORING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">91</div>
+                            <div class="metric-description">
+                                Students with IEPs (<span class="editable" data-type="number">14.1%</span> of total)
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Jan 21, 2026</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Annually</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title">Former Students with Disabilities</div>
+                                <div class="status-indicator status-developing">MONITORING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">3</div>
+                            <div class="metric-description">
+                                Students previously receiving special education services (<span class="editable" data-type="number">0.5%</span> of total)
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Jan 21, 2026</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Annually</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="goal-section">
+                    <h3>Socioeconomic Status & Housing</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title">Economically Disadvantaged</div>
+                                <div class="status-indicator status-developing">MONITORING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">454</div>
+                            <div class="metric-description">
+                                Students identified as economically disadvantaged (<span class="editable" data-type="number">70.4%</span> of total)
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Jan 21, 2026</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Annually</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <div class="metric-title">Homeless Students</div>
+                                <div class="status-indicator status-developing">MONITORING</div>
+                            </div>
+                            <div class="metric-value editable" data-type="number" style="color: #495057;">55</div>
+                            <div class="metric-description">
+                                Students identified as experiencing homelessness (<span class="editable" data-type="number">8.5%</span> of total)
+                            </div>
+                            <div class="metric-metadata">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">Jan 21, 2026</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Annually</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="goal-section">
+                    <h3>Home Language</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-card" data-pending="true">
+                            <div class="metric-header">
+                                <div class="metric-title">Home Language Distribution</div>
+                            </div>
+                            <div style="margin-top: 15px;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <span>English</span>
+                                    <strong class="editable" data-type="number">TBD</strong>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%;"></div>
+                                </div>
+                                
+                                <div style="display: flex; justify-content: space-between; margin: 15px 0 8px 0;">
+                                    <span>Spanish</span>
+                                    <strong class="editable" data-type="number">TBD</strong>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%;"></div>
+                                </div>
+                                
+                                <div style="display: flex; justify-content: space-between; margin: 15px 0 8px 0;">
+                                    <span>Mandarin</span>
+                                    <strong class="editable" data-type="number">TBD</strong>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%;"></div>
+                                </div>
+                                
+                                <div style="display: flex; justify-content: space-between; margin: 15px 0 8px 0;">
+                                    <span>Arabic</span>
+                                    <strong class="editable" data-type="number">TBD</strong>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%;"></div>
+                                </div>
+                                
+                                <div style="display: flex; justify-content: space-between; margin: 15px 0 8px 0;">
+                                    <span>Other Languages</span>
+                                    <strong class="editable" data-type="number">TBD</strong>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <div class="metric-metadata" style="margin-top: 15px;">
+                                <div class="metadata-item">
+                                    <span class="metadata-label">As of:</span>
+                                    <span class="editable" data-type="date">TBD</span>
+                                </div>
+                                <div class="metadata-item">
+                                    <span class="metadata-label">Updates:</span>
+                                    <span class="editable" data-type="text">Annually</span>
+                                </div>
+                            </div>
+                            <div class="placeholder-note">Home language data is being compiled and will be updated once available</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all nav tabs
+            const navTabs = document.querySelectorAll('.nav-tab');
+            navTabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked nav tab
+            event.target.classList.add('active');
+        }
+
+        // Initialize progress bars with animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBars = document.querySelectorAll('.progress-fill');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 500);
+            });
+
+            // Initialize historical tooltips
+            initializeHistoricalTooltips();
+        });
+
+        // Historical Tooltip Functionality
+        let historicalTooltip = null;
+
+        function initializeHistoricalTooltips() {
+            // Create tooltip element
+            historicalTooltip = document.createElement('div');
+            historicalTooltip.className = 'historical-tooltip';
+            document.body.appendChild(historicalTooltip);
+
+            // Add event listeners to all metric values with historical data
+            const metricsWithHistory = document.querySelectorAll('.metric-value[data-history]');
+            
+            console.log('Initializing historical tooltips for', metricsWithHistory.length, 'metrics');
+            
+            metricsWithHistory.forEach((metric, index) => {
+                console.log('  Metric', index + 1, ':', metric.textContent.trim());
+                
+                metric.addEventListener('mouseenter', function(e) {
+                    showHistoricalTooltip(e, this);
+                });
+                
+                metric.addEventListener('mouseleave', function() {
+                    hideHistoricalTooltip();
+                });
+            });
+        }
+
+        function showHistoricalTooltip(event, element) {
+            const historyData = element.getAttribute('data-history');
+            if (!historyData) return;
+            
+            try {
+                const history = JSON.parse(historyData);
+                
+                // Check if this is comparison data (with year, school, cityAvg, districtAvg)
+                const isComparisonData = history.length > 0 && history[0].year && (history[0].school || history[0].cityAvg || history[0].districtAvg);
+                
+                let content = '';
+                
+                if (isComparisonData) {
+                    // Build table for comparison data
+                    content = '<div class="historical-tooltip-title">Historical Comparison</div>';
+                    content += '<table style="width: 100%; border-collapse: collapse; margin-top: 10px;">';
+                    content += '<thead><tr style="border-bottom: 1px solid #ddd;">';
+                    content += '<th style="text-align: left; padding: 5px; font-weight: bold;">Year</th>';
+                    content += '<th style="text-align: right; padding: 5px; font-weight: bold;">School</th>';
+                    content += '<th style="text-align: right; padding: 5px; font-weight: bold;">City Avg</th>';
+                    content += '<th style="text-align: right; padding: 5px; font-weight: bold;">District Avg</th>';
+                    content += '</tr></thead><tbody>';
+                    
+                    history.forEach(item => {
+                        content += '<tr>';
+                        content += `<td style="padding: 5px;">${item.year}</td>`;
+                        content += `<td style="text-align: right; padding: 5px;">${item.school || '-'}</td>`;
+                        content += `<td style="text-align: right; padding: 5px;">${item.cityAvg || '-'}</td>`;
+                        content += `<td style="text-align: right; padding: 5px;">${item.districtAvg || '-'}</td>`;
+                        content += '</tr>';
+                    });
+                    
+                    content += '</tbody></table>';
+                } else {
+                    // Build content for simple date/value format
+                    content = '<div class="historical-tooltip-title">Historical Values</div>';
+                    history.forEach(item => {
+                        content += `
+                            <div class="historical-item">
+                                <span class="historical-date">${item.date}</span>
+                                <span class="historical-value">${item.value}</span>
+                            </div>
+                        `;
+                    });
+                }
+                
+                historicalTooltip.innerHTML = content;
+                
+                // Position tooltip
+                const rect = element.getBoundingClientRect();
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
+                
+                // Calculate position (below the element)
+                let left = rect.left + scrollLeft;
+                let top = rect.bottom + scrollTop + 10;
+                
+                // Ensure tooltip stays within viewport
+                const tooltipWidth = isComparisonData ? 400 : 250; // Wider for comparison data
+                if (left + tooltipWidth > window.innerWidth) {
+                    left = window.innerWidth - tooltipWidth - 20;
+                }
+                
+                historicalTooltip.style.left = left + 'px';
+                historicalTooltip.style.top = top + 'px';
+                
+                // Show tooltip
+                historicalTooltip.classList.add('show');
+                
+                console.log('Tooltip shown for element:', element.textContent, 'with', history.length, 'entries');
+            } catch (e) {
+                console.error('Error parsing historical data:', e, 'Data:', historyData);
+            }
+        }
+
+        function hideHistoricalTooltip() {
+            if (historicalTooltip) {
+                historicalTooltip.classList.remove('show');
+            }
+        }
+
+        // Password Protection
+        function checkPassword() {
+            const passwordInput = document.getElementById('passwordInput');
+            const passwordError = document.getElementById('passwordError');
+            const passwordOverlay = document.getElementById('passwordOverlay');
+            const dashboardContent = document.getElementById('dashboardContent');
+            const correctPassword = 'millburn2026';
+            
+            if (passwordInput.value === correctPassword) {
+                // Correct password
+                passwordOverlay.style.display = 'none';
+                dashboardContent.classList.add('authenticated');
+                // Show committee toggle
+                document.getElementById('committeeToggle').classList.add('show');
+                sessionStorage.setItem('dashboardAuth', 'true');
+            } else {
+                // Incorrect password
+                passwordError.classList.add('show');
+                passwordInput.value = '';
+                passwordInput.focus();
+                
+                // Shake animation
+                passwordInput.style.animation = 'shake 0.5s';
+                setTimeout(() => {
+                    passwordInput.style.animation = '';
+                }, 500);
+            }
+        }
+
+        // Allow Enter key to submit password
+        document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        // Check if already authenticated in this session
+        window.addEventListener('load', function() {
+            if (sessionStorage.getItem('dashboardAuth') === 'true') {
+                document.getElementById('passwordOverlay').style.display = 'none';
+                document.getElementById('dashboardContent').classList.add('authenticated');
+                document.getElementById('committeeToggle').classList.add('show');
+            }
+        });
+
+        // Add shake animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+                20%, 40%, 60%, 80% { transform: translateX(10px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Print Dashboard Function
+        function printDashboard() {
+            // Store current state
+            const activeTab = document.querySelector('.tab-content.active');
+            const activeTabId = activeTab ? activeTab.id : 'academic';
+            
+            // Show all tabs for printing
+            const allTabs = document.querySelectorAll('.tab-content');
+            allTabs.forEach(tab => {
+                tab.classList.add('active');
+            });
+            
+            // Small delay to let layout settle, then print
+            setTimeout(() => {
+                window.print();
+                
+                // Restore single-tab view after print dialog closes
+                setTimeout(() => {
+                    allTabs.forEach(tab => {
+                        tab.classList.remove('active');
+                    });
+                    document.getElementById(activeTabId).classList.add('active');
+                }, 500);
+            }, 300);
+        }
+
+        // Committee Access Functions
+        let committeeMode = false;
+        const committeePassword = 'millburn2026';
+
+        function showCommitteePrompt() {
+            if (committeeMode) {
+                // Already in committee mode, toggle controls visibility
+                const controls = document.getElementById('committeeControls');
+                if (controls.classList.contains('show')) {
+                    controls.classList.remove('show');
+                } else {
+                    controls.classList.add('show');
+                }
+                return;
+            }
+
+            // Prompt for committee password
+            const password = prompt('Enter Committee Access Password:');
+            
+            if (password === committeePassword) {
+                activateCommitteeMode();
+            } else if (password !== null && password !== '') {
+                alert('Incorrect password. Committee access denied.');
+            }
+        }
+
+        function activateCommitteeMode() {
+            committeeMode = true;
+            
+            // Update toggle button icon
+            const toggleButton = document.getElementById('committeeToggle');
+            const iconSpan = document.getElementById('committeeIcon');
+            iconSpan.textContent = '🔒';
+            toggleButton.classList.add('active');
+            toggleButton.title = 'Committee View Active';
+            
+            // Show committee controls
+            const controls = document.getElementById('committeeControls');
+            controls.classList.add('show');
+            
+            // Store committee mode in session
+            sessionStorage.setItem('committeeMode', 'true');
+            
+            // Show print button (only available in committee mode)
+            document.getElementById('printButton').classList.add('show');
+            
+            console.log('Committee mode activated');
+        }
+
+        function togglePendingMetrics() {
+            const checkbox = document.getElementById('showPendingCheckbox');
+            const dashboardContent = document.getElementById('dashboardContent');
+            
+            if (checkbox.checked) {
+                dashboardContent.classList.add('show-pending');
+            } else {
+                dashboardContent.classList.remove('show-pending');
+            }
+        }
+
+        function toggleSensitiveMetrics() {
+            const checkbox = document.getElementById('showSensitiveCheckbox');
+            const dashboardContent = document.getElementById('dashboardContent');
+            
+            if (checkbox.checked) {
+                dashboardContent.classList.add('show-sensitive');
+            } else {
+                dashboardContent.classList.remove('show-sensitive');
+            }
+        }
+
+        // Check if committee mode was active in this session
+        window.addEventListener('load', function() {
+            if (sessionStorage.getItem('committeeMode') === 'true') {
+                activateCommitteeMode();
+            }
+            
+            // Initialize dynamic pending detection
+            updateAllPendingStatus();
+        });
+
+        // Dynamic Pending Detection System
+        function isPendingData(metricCard) {
+            // Don't touch sensitive metrics - they're manually controlled
+            if (metricCard.hasAttribute('data-sensitive')) {
+                return metricCard.hasAttribute('data-pending');
+            }
+
+            // Check various indicators of pending data
+            const metricValue = metricCard.querySelector('.metric-value');
+            const statusIndicator = metricCard.querySelector('.status-indicator');
+            
+            // Check metric value
+            if (metricValue) {
+                const value = metricValue.textContent.trim().toUpperCase();
+                if (value === 'TBD' || value === 'N/A' || value === '' || value === 'PENDING') {
+                    return true;
+                }
+            }
+            
+            // Check status indicator
+            if (statusIndicator && statusIndicator.textContent.includes('DATA PENDING')) {
+                return true;
+            }
+            
+            // Check for TBD in "As of" date
+            const asOfDate = metricCard.querySelector('.metadata-label');
+            if (asOfDate && asOfDate.textContent.includes('As of:')) {
+                const dateValue = asOfDate.parentElement.querySelector('.editable');
+                if (dateValue && dateValue.textContent.trim().toUpperCase() === 'TBD') {
+                    return true;
+                }
+            }
+            
+            // Check for TBD/N/A in editable or strong elements - BUT skip if it's in a "Prior" context
+            const allEditables = metricCard.querySelectorAll('.editable, strong');
+            for (let elem of allEditables) {
+                const text = elem.textContent.trim().toUpperCase();
+                
+                // Skip if this is "N/A" in a Prior year comparison (baseline year scenario)
+                const parentText = elem.parentElement?.textContent || '';
+                if (text === 'N/A' && (parentText.includes('Prior') || parentText.includes('prior'))) {
+                    continue; // This is expected for baseline year metrics
+                }
+                
+                if (text === 'TBD' || text === 'N/A') {
+                    return true;
+                }
+            }
+            
+            // Check for placeholder notes mentioning "being compiled" or "in development"
+            const placeholderNote = metricCard.querySelector('.placeholder-note');
+            if (placeholderNote) {
+                const noteText = placeholderNote.textContent.toLowerCase();
+                if (noteText.includes('being compiled') || 
+                    noteText.includes('in development') || 
+                    noteText.includes('being determined')) {
+                    return true;
+                }
+            }
+            
+            return false;
+        }
+
+        function checkChartContainerPending(chartContainer) {
+            // Check if a chart-container (like Financial Health Indicators) has pending data
+            const tableRows = chartContainer.querySelectorAll('tbody tr');
+            if (tableRows.length === 0) return false;
+            
+            // If all current values are TBD, it's pending
+            let allTBD = true;
+            let foundAnyData = false;
+            
+            tableRows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                if (cells.length >= 2) {
+                    const currentValue = cells[1].textContent.trim().toUpperCase();
+                    foundAnyData = true;
+                    if (currentValue !== 'TBD' && currentValue !== 'N/A' && currentValue !== '') {
+                        allTBD = false;
+                    }
+                }
+            });
+            
+            // If we found data and it's all TBD, then it's pending
+            return foundAnyData && allTBD;
+        }
+
+        function updatePendingStatus(element) {
+            // Update a single metric card or chart container
+            const metricCard = element.closest('.metric-card');
+            const chartContainer = element.closest('.chart-container');
+            
+            if (metricCard) {
+                const isPending = isPendingData(metricCard);
+                if (isPending) {
+                    metricCard.setAttribute('data-pending', 'true');
+                } else {
+                    // Only remove if it's not also sensitive
+                    if (!metricCard.hasAttribute('data-sensitive')) {
+                        metricCard.removeAttribute('data-pending');
+                    }
+                }
+                console.log('Updated metric:', metricCard.querySelector('.metric-title')?.textContent, 'Pending:', isPending);
+            } else if (chartContainer) {
+                const isPending = checkChartContainerPending(chartContainer);
+                if (isPending) {
+                    chartContainer.setAttribute('data-pending', 'true');
+                } else {
+                    chartContainer.removeAttribute('data-pending');
+                }
+                console.log('Updated chart:', chartContainer.querySelector('.chart-title')?.textContent, 'Pending:', isPending);
+            }
+        }
+
+        function updateAllPendingStatus() {
+            console.log('=== Starting Dynamic Pending Detection ===');
+            
+            // Update all metric cards
+            const metricCards = document.querySelectorAll('.metric-card');
+            metricCards.forEach(card => {
+                const title = card.querySelector('.metric-title')?.textContent || 'Unknown';
+                // Skip sensitive-only metrics (they're manually controlled)
+                if (!card.hasAttribute('data-sensitive') || card.hasAttribute('data-pending')) {
+                    const isPending = isPendingData(card);
+                    if (isPending) {
+                        card.setAttribute('data-pending', 'true');
+                        console.log(`✓ ${title}: PENDING (hidden in public view)`);
+                    } else {
+                        // Only remove if it's not also sensitive
+                        if (!card.hasAttribute('data-sensitive')) {
+                            card.removeAttribute('data-pending');
+                            console.log(`✓ ${title}: HAS DATA (visible in public view)`);
+                        }
+                    }
+                }
+            });
+            
+            // Update all chart containers
+            const chartContainers = document.querySelectorAll('.chart-container');
+            chartContainers.forEach(container => {
+                const title = container.querySelector('.chart-title')?.textContent || 'Unknown Chart';
+                const isPending = checkChartContainerPending(container);
+                if (isPending) {
+                    container.setAttribute('data-pending', 'true');
+                    console.log(`✓ ${title}: PENDING (hidden in public view)`);
+                } else {
+                    container.removeAttribute('data-pending');
+                    console.log(`✓ ${title}: HAS DATA (visible in public view)`);
+                }
+            });
+            
+            console.log('=== Dynamic Pending Detection Complete ===');
+        }
+    </script>
+    </div> <!-- Close dashboardContent -->
+</body>
+</html>
